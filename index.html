@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chald Messenger - Ваш личный и безопасный способ общения</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+            color: #fff;
+            overflow-x: hidden;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .card-glass {
+            background: rgba(30, 41, 59, 0.5);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .phone-mockup {
+            perspective: 1000px;
+            transform-style: preserve-3d;
+        }
+        
+        .phone-mockup::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border-radius: 40px;
+            box-shadow: 0 25px 50px -12px rgba(59, 130, 246, 0.25);
+            transform: translateZ(-20px);
+            transition: all 0.5s ease;
+        }
+
+        .phone-mockup:hover::before {
+            box-shadow: 0 35px 60px -12px rgba(139, 92, 246, 0.4);
+        }
+
+        .chat-bubble {
+            transition: all 0.3s ease;
+            opacity: 0;
+            transform: translateY(10px);
+        }
+        
+        .chat-bubble.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @keyframes typing {
+            0% { opacity: 0.5; }
+            50% { opacity: 1; }
+            100% { opacity: 0.5; }
+        }
+
+        .typing-indicator {
+            display: inline-flex;
+            gap: 4px;
+        }
+
+        .typing-dot {
+            width: 6px;
+            height: 6px;
+            background-color: rgba(255,255,255,0.7);
+            border-radius: 50%;
+            animation: typing 1.4s infinite ease-in-out;
+        }
+
+        .typing-dot:nth-child(1) { animation-delay: 0s; }
+        .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+        .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+        
+        .feature-card {
+            transition: all 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(139, 92, 246, 0.3);
+        }
+        
+        .login-btn {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .login-btn::before {
+            content: 'В разработке';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .login-btn:hover::before {
+            opacity: 1;
+        }
+        
+        .logo-animation {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .app-interface {
+            animation: glow 4s ease-in-out infinite alternate;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        @keyframes glow {
+            from { filter: drop-shadow(0 0 10px rgba(59, 130, 246, 0.5)); }
+            to { filter: drop-shadow(0 0 20px rgba(139, 92, 246, 0.7)); }
+        }
+        
+        /* Анимация появления элементов при скролле */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Навигация -->
+    <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+        <div class="flex items-center space-x-2">
+            <div class="w-10 h-10 rounded-full bg-gradient-to-r from-blue-500 to-purple-600 flex items-center justify-center logo-animation">
+                <span class="text-white font-bold text-xl">C</span>
+            </div>
+            <span class="text-white font-bold text-xl">Chald Messenger</span>
+        </div>
+        <div class="hidden md:flex items-center space-x-8">
+            <a href="#" class="text-white hover:text-blue-400 transition">Возможности</a>
+            <a href="#" class="text-white hover:text-blue-400 transition">Безопасность</a>
+            <a href="#" class="text-white hover:text-blue-400 transition">Для бизнеса</a>
+        </div>
+        <div class="flex items-center space-x-4">
+            <button class="text-white px-4 py-2 rounded-full hover:bg-gray-800 transition login-btn">Войти</button>
+            <button class="bg-gradient-to-r from-blue-500 to-purple-600 text-white px-4 py-2 rounded-full hover:opacity-90 transition login-btn">Регистрация</button>
+        </div>
+    </nav>
+
+    <!-- Главный экран -->
+    <section class="container mx-auto px-6 py-20 md:py-32 flex flex-col md:flex-row items-center">
+        <div class="md:w-1/2 mb-16 md:mb-0 fade-in">
+            <h1 class="text-5xl md:text-7xl font-bold mb-6 leading-tight"><span class="gradient-text">Chald Messenger</span></h1>
+            <p class="text-xl md:text-2xl text-gray-300 mb-10">Твой личный и безопасный способ общения</p>
+            <div class="flex space-x-4">
+                <button class="bg-gradient-to-r from-blue-500 to-purple-600 text-white px-6 py-3 rounded-full text-lg font-medium hover:opacity-90 transition login-btn">Скачать сейчас</button>
+            </div>
+        </div>
+        <div class="md:w-1/2 flex justify-center fade-in">
+            <div class="relative app-interface">
+                <div class="w-full max-w-md h-96 rounded-xl shadow-2xl bg-gradient-to-br from-blue-900 to-purple-900 flex items-center justify-center">
+                    <div class="text-center">
+                        <div class="w-32 h-32 rounded-full bg-gradient-to-r from-blue-500 to-purple-600 flex items-center justify-center mx-auto mb-6">
+                            <span class="text-white font-bold text-4xl">C</span>
+                        </div>
+                        <h3 class="text-4xl font-bold text-white">Chald Messenger</h3>
+                        <p class="text-gray-300 mt-2">Secure communication</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Преимущества -->
+    <section class="container mx-auto px-6 py-20">
+        <div class="text-center mb-20 fade-in">
+            <h2 class="text-4xl md:text-5xl font-bold mb-4">Почему <span class="gradient-text">Chald Messenger?</span></h2>
+            <p class="text-xl text-gray-300 max-w-2xl mx-auto">Современные технологии безопасности и удобства в одном приложении</p>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="feature-card p-8 rounded-2xl card-glass fade-in">
+                <div class="w-16 h-16 rounded-full bg-gradient-to-r from-blue-500 to-purple-600 flex items-center justify-center mb-6">
+                    <i class="fas fa-lock text-white text-2xl"></i>
+                </div>
+                <h3 class="text-2xl font-bold mb-4">Абсолютная безопасность</h3>
+                <p class="text-gray-300">Сквозное шифрование всех сообщений и звонков. Ваши данные остаются только между вами и собеседником.</p>
+            </div>
+            
+            <div class="feature-card p-8 rounded-2xl card-glass fade-in" style="transition-delay: 0.2s">
+                <div class="w-16 h-16 rounded-full bg-gradient-to-r from-blue-500 to-purple-600 flex items-center justify-center mb-6">
+                    <i class="fas fa-wave-square text-white text-2xl"></i>
+                </div>
+                <h3 class="text-2xl font-bold mb-4">Чистое аудио</h3>
+                <p class="text-gray-300">Наши алгоритмы подавления шума делают голосовые звонки кристально чистыми, как если бы вы говорили вживую.</p>
+            </div>
+            
+            <div class="feature-card p-8 rounded-2xl card-glass fade-in" style="transition-delay: 0.4s">
+                <div class="w-16 h-16 rounded-full bg-gradient-to-r from-blue-500 to-purple-600 flex items-center justify-center mb-6">
+                    <i class="fas fa-bolt text-white text-2xl"></i>
+                </div>
+                <h3 class="text-2xl font-bold mb-4">Мгновенные сообщения</h3>
+                <p class="text-gray-300">Сообщения доставляются мгновенно благодаря серверам по всему миру. Даже при медленном соединении.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Демонстрация платформ -->
+    <section class="container mx-auto px-6 py-20">
+        <div class="flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 mb-12 md:mb-0 fade-in relative">
+                <div class="text-center mb-6">
+                    <h3 class="text-3xl font-bold gradient-text">CHALD MESSENGER</h3>
+                    <p class="text-gray-400 mt-2">Encrypted communication</p>
+                </div>
+                <div class="flex flex-col items-center space-y-4">
+                    <div class="phone-mockup relative w-64 mx-auto group hover:-translate-y-2 transition-all duration-500" style="transform: translateY(30px)">
+                    <div class="relative">
+                        <div class="bg-black rounded-[40px] h-[550px] w-[270px] mx-auto border-[12px] border-black overflow-hidden">
+                            <div class="h-full w-full bg-gray-900 p-4 transition-all duration-500 group-hover:bg-gray-800">
+                                <div class="absolute top-2 left-0 right-0 text-center">
+                                    <div class="inline-block w-16 h-1 bg-gray-700 rounded-full opacity-50"></div>
+                                </div>
+                                <div class="absolute top-2 left-1/2 -translate-x-1/2 w-20 h-5 rounded-b-full bg-black"></div>
+                                <div class="flex justify-between items-center mb-6">
+                                    <div class="flex items-center">
+                                        <div class="w-6 h-6 rounded-full bg-gradient-to-r from-blue-500 to-purple-600 flex items-center justify-center mr-2">
+                                            <span class="text-white text-xs font-bold">C</span>
+                                        </div>
+                                        <span class="text-white font-bold group-hover:gradient-text transition-all">Chald</span>
+                                    </div>
+                                    <i class="fas fa-ellipsis-h text-gray-400 group-hover:text-white transition"></i>
+                                </div>
+                                <div class="space-y-4 max-h-[380px] px-1 flex flex-col" id="chat-container" style="overflow-y: auto;">
+                                    <div class="typing-indicator bg-gray-800 rounded-lg p-3 w-3/4 mb-4 opacity-0" id="typing-indicator">
+                                        <div class="typing-dot"></div>
+                                        <div class="typing-dot"></div>
+                                        <div class="typing-dot"></div>
+                                    </div>
+                                    <div class="chat-bubble bg-gray-800 rounded-lg p-3 w-3/4 transition-all group-hover:scale-105 group-hover:bg-gray-700">
+                                        <div class="text-sm text-gray-400 mb-1 group-hover:text-blue-300">10:23</div>
+                                        <div class="text-white group-hover:text-gray-100">Привет! Как дела?</div>
+                                    </div>
+                                    <div class="chat-bubble bg-gradient-to-r from-blue-500 to-purple-600 rounded-lg p-3 w-3/4 ml-auto text-right transition-all group-hover:scale-105 group-hover:from-blue-600 group-hover:to-purple-700">
+                                        <div class="text-sm text-white mb-1 opacity-70 group-hover:opacity-90">10:24</div>
+                                        <div class="text-white group-hover:text-gray-100">Отлично! Только что установил Chald</div>
+                                    </div>
+                                    <div class="chat-bubble bg-gradient-to-r from-blue-500 to-purple-600 rounded-lg p-3 w-3/4 ml-auto text-right transition-all group-hover:scale-105 group-hover:from-blue-600 group-hover:to-purple-700">
+                                        <div class="text-sm text-white mb-1 opacity-70 group-hover:opacity-90">10:24</div>
+                                        <div class="text-white group-hover:text-gray-100">Шифрование работает 🔒</div>
+                                    </div>
+                                </div>
+                                <div class="absolute bottom-4 left-0 right-0 text-center text-xs text-gray-500 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                                    Реальный интерфейс Chald
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="md:w-1/2 fade-in" style="margin-top: 30px">
+                <h2 class="text-4xl md:text-5xl font-bold mb-6">Доступно на <span class="gradient-text">всех платформах</span></h2>
+                <p class="text-xl text-gray-300 mb-8">Полная синхронизация между всеми вашими устройствами. Начните чат на телефоне и продолжите на компьютере.</p>
+                
+                <div class="grid grid-cols-2 gap-4 mb-8">
+                    <div class="flex items-center space-x-3 p-3 rounded-lg bg-gray-800 hover:bg-gray-700 transition">
+                        <i class="fab fa-apple text-2xl"></i>
+                        <span>iPhone</span>
+                    </div>
+                    <div class="flex items-center space-x-3 p-3 rounded-lg bg-gray-800 hover:bg-gray-700 transition">
+                        <i class="fab fa-android text-2xl"></i>
+                        <span>Android</span>
+                    </div>
+                    <div class="flex items-center space-x-3 p-3 rounded-lg bg-gray-800 hover:bg-gray-700 transition">
+                        <i class="fab fa-windows text-2xl"></i>
+                        <span>Windows</span>
+                    </div>
+                    <div class="flex items-center space-x-3 p-3 rounded-lg bg-gray-800 hover:bg-gray-700 transition">
+                        <i class="fab fa-apple text-2xl"></i>
+                        <span>macOS</span>
+                    </div>
+                </div>
+                
+                <button class="bg-gradient-to-r from-blue-500 to-purple-600 text-white px-6 py-3 rounded-full text-lg font-medium hover:opacity-90 transition login-btn">Скачать для вашей платформы</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Поддержка -->
+    <section class="bg-gray-900 py-20 fade-in">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4">Поддержка <span class="gradient-text">Chald Messenger</span></h2>
+                <p class="text-xl text-gray-300 max-w-2xl mx-auto">Мы всегда готовы помочь вам с любыми вопросами</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <div class="text-center p-8 hover:bg-gray-800 rounded-2xl transition">
+                    <div class="w-20 h-20 bg-gray-800 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-headset text-2xl text-blue-400"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">24/7 Поддержка</h3>
+                    <p class="text-gray-400">Наша служба поддержки доступна круглосуточно, чтобы помочь вам в любое время.</p>
+                </div>
+                
+                <div class="text-center p-8 hover:bg-gray-800 rounded-2xl transition">
+                    <div class="w-20 h-20 bg-gray-800 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-shield-alt text-2xl text-purple-400"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Центр безопасности</h3>
+                    <p class="text-gray-400">Подробные инструкции по защите вашего аккаунта и конфиденциальности.</p>
+                </div>
+                
+                <div class="text-center p-8 hover:bg-gray-800 rounded-2xl transition">
+                    <div class="w-20 h-20 bg-gray-800 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-question-circle text-2xl text-blue-400"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">FAQ</h3>
+                    <p class="text-gray-400">Ответы на самые часто задаваемые вопросы о нашем сервисе.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer class="bg-gray-900 pt-20 pb-8 border-t border-gray-800">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+                <div>
+                    <div class="flex items-center space-x-2 mb-6">
+                        <div class="w-10 h-10 rounded-full bg-gradient-to-r from-blue-500 to-purple-600 flex items-center justify-center">
+                            <span class="text-white font-bold text-xl">C</span>
+                        </div>
+                        <span class="text-white font-bold text-xl">Chald</span>
+                        <div class="w-4 h-4 rounded-full bg-gradient-to-r from-blue-500 to-purple-600 ml-1"></div>
+                    </div>
+                    <p class="text-gray-400">Твой личный и безопасный способ общения.</p>
+                </div>
+                
+                <div>
+                    <h3 class="text-white font-bold text-lg mb-4">Продукт</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Возможности</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Безопасность</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Для бизнеса</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-white font-bold text-lg mb-4">Компания</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">О нас</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Карьера</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Блог</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-white font-bold text-lg mb-4">Контакты</h3>
+                    <ul class="space-y-2">
+                        <li class="text-gray-400">hello@chald.com</li>
+                        <li class="text-gray-400">+7 (123) 456-78-90</li>
+                        <li class="flex space-x-4 mt-4">
+                            <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-telegram"></i></a>
+                            <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-twitter"></i></a>
+                            <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-github"></i></a>
+                            <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-instagram"></i></a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-6 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-400 mb-4 md:mb-0">© 2023 Chald Messenger. Все права защищены.</p>
+                <div class="flex space-x-6">
+                    <a href="#" class="text-gray-400 hover:text-white transition">Конфиденциальность</a>
+                    <a href="#" class="text-gray-400 hover:text-white transition">Условия</a>
+                    <a href="#" class="text-gray-400 hover:text-white transition">Cookie</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Анимация появления элементов при скролле
+        const fadeElements = document.querySelectorAll('.fade-in');
+        
+        const appearOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        };
+        
+        const appearOnScroll = new IntersectionObserver(function(entries, appearOnScroll) {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) {
+                    return;
+                } else {
+                    entry.target.classList.add('visible');
+                    appearOnScroll.unobserve(entry.target);
+                }
+            });
+        }, appearOptions);
+        
+        fadeElements.forEach(fadeElement => {
+            appearOnScroll.observe(fadeElement);
+        });
+        
+        // Chat animation
+        const chatMessages = [
+            {text: "Привет! Как дела?", time: "10:23", incoming: true, delay: 1000},
+            {text: "Отлично! Только что установил Chald", time: "10:24", incoming: false, delay: 2000},
+            {text: "Шифрование работает 🔒", time: "10:24", incoming: false, delay: 3500}
+        ];
+
+        function showMessage(message, index) {
+            setTimeout(() => {
+                const typingIndicator = document.getElementById('typing-indicator');
+                const chatContainer = document.getElementById('chat-container');
+                
+                // Show/hide typing indicator
+                if (index < chatMessages.length - 1 && chatMessages[index + 1].incoming) {
+                    typingIndicator.style.opacity = '1';
+                } else {
+                    typingIndicator.style.opacity = '0';
+                }
+                
+                const bubble = document.createElement('div');
+                bubble.className = `chat-bubble ${message.incoming ? 'bg-gray-800' : 'bg-gradient-to-r from-blue-500 to-purple-600 ml-auto text-right'} rounded-lg p-3 w-3/4 transition-all group-hover:scale-105 ${message.incoming ? 'group-hover:bg-gray-700' : 'group-hover:from-blue-600 group-hover:to-purple-700'}`;
+                
+                bubble.innerHTML = `
+                    <div class="text-sm ${message.incoming ? 'text-gray-400 group-hover:text-blue-300' : 'text-white opacity-70 group-hover:opacity-90'} mb-1">${message.time}</div>
+                    <div class="text-white group-hover:text-gray-100">${message.text}</div>
+                `;
+                
+                document.getElementById('chat-container').insertBefore(bubble, document.getElementById('typing-indicator'));
+                
+                setTimeout(() => {
+                    bubble.classList.add('visible');
+                }, 100);
+                
+
+                if (index < chatMessages.length - 1) {
+                    showMessage(chatMessages[index + 1], index + 1);
+                } else {
+                    // Hide typing indicator after last message
+                    setTimeout(() => {
+                        typingIndicator.style.opacity = '0';
+                    }, 1000);
+                }
+            }, message.delay);
+        }
+
+        // Make chat container scrollable
+        document.getElementById('chat-container').style.overflowY = 'auto';
+        document.getElementById('chat-container').style.maxHeight = '380px';
+
+        // Start chat animation
+        document.querySelector('.phone-mockup').addEventListener('mouseenter', function() {
+            if (!this.dataset.animated) {
+                this.dataset.animated = true;
+                showMessage(chatMessages[0], 0);
+            }
+        }, {once: true});
+
+        // Запрет действия кнопок "в разработке"
+        document.querySelectorAll('.login-btn').forEach(button => {
+            button.addEventListener('click', (e) => {
+                e.preventDefault();
+                alert('Функциональность в разработке');
+            });
+        });
+    </script>
+</body>
+</html>
